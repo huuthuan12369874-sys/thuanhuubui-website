@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi" data-l="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo PowerPoint — Thuần.BO</title>
+<meta name="description" content="Công cụ miễn phí: nhập chủ đề hoặc tải ảnh lên, AI viết nội dung và tạo file PowerPoint (.pptx) để tải về.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday tool, clear and friendly
+   IDEA   a cargo manifest turned into a deck: fill the form, the ship loads slides
+   PICTURE the live slide preview, large, beside the form
+   COLOUR sea blue header, white work area, coral actions, mustard highlights
+   TYPE   Be Vietnam Pro + Saira Stencil for the logo
+   LAYOUT form left, preview right on laptop; stacked form then preview on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1722);--ink:light-dark(#0f1e2b,#e7eef4);--mute:light-dark(#4c5d6b,#9fb1c0);--line:light-dark(#d3dde6,#24394d);--panel:light-dark(#f2f6f9,#102233);--sky:light-dark(#1565a8,#0b2b4a);--coral:#e4572e;--mustard:#f2b134}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+html[data-l=en] .vi{display:none!important}
+html[data-l=vi] .en{display:none!important}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font:400 22px "Saira Stencil One",sans-serif;text-decoration:none;margin-right:auto;color:#fff}
+.logo b{color:var(--mustard);font-weight:400}
+nav a.lk{color:#fff;text-decoration:none;font-weight:500;padding:10px 2px}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-weight:700;font-size:14px;padding:9px 14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--sky)}
+.top{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 34px}
+.top h1{font-size:clamp(32px,4.6vw,52px)}
+.top p{margin:10px 0 0;color:#dcebf7;max-width:44em;font-size:17px}
+</style>
+<header>
+  <nav>
+    <a class="logo" href="/">THUẦN<b>.BO</b></a>
+    <a class="lk" href="/"><span class="vi">← Trang chủ</span><span class="en">← Home</span></a>
+    <div class="lang" role="group" aria-label="Language"><button id="b-vi" aria-pressed="true">VI</button><button id="b-en" aria-pressed="false">EN</button></div>
+  </nav>
+  <div class="top">
+    <h1><span class="vi">Tạo PowerPoint bằng AI</span><span class="en">Make a PowerPoint with AI</span></h1>
+    <p class="vi">Nhập chủ đề hoặc dán thông tin, có thể kèm một tấm ảnh. AI sẽ viết nội dung từng slide, bạn xem trước, sửa trực tiếp rồi tải file .pptx về. Miễn phí.</p>
+    <p class="en">Type a topic or paste your notes, optionally with an image. AI writes each slide, you preview and edit it, then download the .pptx file. Free.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,44px) max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+.card{background:var(--panel);border-radius:18px;padding:22px}
+form{display:grid;gap:18px}
+label,.lbl{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:150px;resize:vertical}
+.drop{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line);border-radius:12px;padding:12px;background:var(--bg);cursor:pointer;min-height:64px}
+.drop img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.drop span{font-size:14px;color:var(--mute)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.rm[hidden]{display:none!important}
+.rm{all:unset;cursor:pointer;margin-left:auto;font-weight:700;color:var(--coral);padding:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rng{display:flex;align-items:center;gap:12px}
+.rng input{flex:1;accent-color:var(--coral);height:44px}
+.rng b{font-size:22px;min-width:1.6em;text-align:right}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.th{all:unset;cursor:pointer;border-radius:10px;aspect-ratio:16/10;border:3px solid transparent;position:relative;overflow:hidden}
+.th i{position:absolute;left:12%;top:28%;width:55%;height:12%;border-radius:2px}
+.th u{position:absolute;left:12%;top:52%;width:70%;height:7%;opacity:.6;border-radius:2px}
+.th[aria-pressed=true]{border-color:var(--coral)}
+.go{all:unset;cursor:pointer;text-align:center;background:var(--coral);color:#fff;font-weight:800;font-size:17px;border-radius:999px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px}
+.go[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:13px;color:var(--mute);margin:0}
+.msg{font-size:15px;margin:0;min-height:1.5em}
+.msg.err{color:var(--coral);font-weight:600}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:none}
+.go[disabled] .spin{display:block}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+  <section class="card" aria-label="Form">
+    <form id="f">
+      <div>
+        <label for="topic"><span class="vi">Chủ đề hoặc thông tin</span><span class="en">Topic or information</span></label>
+        <textarea id="topic" maxlength="6000"></textarea>
+      </div>
+      <div>
+        <span class="lbl"><span class="vi">Ảnh (không bắt buộc)</span><span class="en">Image (optional)</span></span>
+        <label class="drop" for="img" id="drop">
+          <input id="img" type="file" accept="image/png,image/jpeg,image/webp">
+          <img id="thumb" alt="" hidden>
+          <span id="imgname"><span class="vi">Chọn hoặc kéo ảnh vào đây: sơ đồ, bảng số liệu, ảnh chụp tài liệu…</span><span class="en">Choose or drop an image: a chart, a table, a photo of notes…</span></span>
+          <button class="rm" type="button" id="rm" hidden><span class="vi">Bỏ</span><span class="en">Remove</span></button>
+        </label>
+      </div>
+      <div class="row">
+        <div>
+          <label for="lang"><span class="vi">Ngôn ngữ slide</span><span class="en">Slide language</span></label>
+          <select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+        </div>
+        <div>
+          <label for="n"><span class="vi">Số slide nội dung</span><span class="en">Content slides</span></label>
+          <div class="rng"><input id="n" type="range" min="3" max="12" value="6"><b id="nv">6</b></div>
+        </div>
+      </div>
+      <div>
+        <span class="lbl"><span class="vi">Mẫu màu</span><span class="en">Colour theme</span></span>
+        <div class="themes" id="themes"></div>
+      </div>
+      <button class="go" id="go" type="submit"><span class="spin"></span><span class="vi">Tạo slide</span><span class="en">Make slides</span></button>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="fine vi">Nội dung bạn nhập được gửi tới AI Gemini của Google để xử lý; đừng đưa thông tin bí mật hay dữ liệu cá nhân vào. AI có thể sai, hãy kiểm tra lại trước khi dùng.</p>
+      <p class="fine en">What you enter is sent to Google's Gemini AI for processing; don't include confidential or personal data. AI can be wrong, so check before you use it.</p>
+    </form>
+  </section>
+
+  <style>
+  .pv h2{font-size:clamp(24px,3vw,32px)}
+  .pvh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .dl{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);font-weight:700;border-radius:999px;padding:0 20px;min-height:46px;display:inline-flex;align-items:center}
+  .tip{font-size:14px;color:var(--mute);margin:0 0 16px}
+  .sample{display:inline-block;font-size:13px;font-weight:700;background:var(--mustard);color:#1b1b1b;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+  .sl{aspect-ratio:16/9;border-radius:10px;container-type:inline-size;position:relative;overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+  .sl .no{position:absolute;right:4cqw;bottom:3cqw;font-size:3.4cqw;opacity:.6}
+  .sl .bar{position:absolute;left:6cqw;top:8cqw;width:8cqw;height:1.2cqw;border-radius:1cqw}
+  .sl h3{position:absolute;left:6cqw;right:6cqw;top:12cqw;font-size:6cqw;line-height:1.12;outline:none}
+  .sl ul{position:absolute;left:6cqw;right:6cqw;top:24cqw;margin:0;padding-left:4cqw;font-size:3.6cqw;line-height:1.35}
+  .sl li{margin-bottom:1.2cqw;outline:none}
+  .sl.cover h3{top:22%;font-size:7cqw;right:40cqw}
+  .sl.cover p{position:absolute;left:6cqw;right:40cqw;top:66%;margin:0;font-size:3.8cqw;outline:none}
+  .sl.cover.noimg h3,.sl.cover.noimg p{right:6cqw}
+  .sl.cover img{position:absolute;right:5cqw;top:12%;width:30cqw;height:76%;object-fit:cover;border-radius:2cqw}
+  .sl [contenteditable]:focus{box-shadow:0 0 0 2px var(--mustard)}
+  </style>
+  <section class="pv" aria-live="polite">
+    <div class="pvh">
+      <h2><span class="vi">Xem trước</span><span class="en">Preview</span><span class="sample" id="samp"><span class="vi">Bản mẫu</span><span class="en">Sample</span></span></h2>
+      <button class="dl" id="dl" type="button"><span class="vi">Tải file .pptx</span><span class="en">Download .pptx</span></button>
+    </div>
+    <p class="tip vi">Bấm vào chữ trên slide để sửa trước khi tải. Ghi chú thuyết trình được đưa vào phần Notes của từng slide.</p>
+    <p class="tip en">Click any text on a slide to edit it before downloading. Speaker notes go into each slide's Notes.</p>
+    <div class="slides" id="slides"></div>
+  </section>
+</main>
+
+<style>
+footer{background:var(--sky);color:#d7e7f5;padding:26px max(5vw,16px);text-align:center;font-size:15px}
+footer a{color:#fff;font-weight:700}
+</style>
+<footer><span class="vi">Công cụ của <a href="/">Bùi Hữu Thuần</a> · TP. Hồ Chí Minh</span><span class="en">A tool by <a href="/">Bui Huu Thuan</a> · Ho Chi Minh City</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const T = (vi, en) => root.dataset.l === 'en' ? en : vi;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const THEMES = [
+    {id:'sea', name:'Container', bg:'0D3F6B', title:'FFFFFF', text:'DCE9F5', accent:'E4572E'},
+    {id:'paper', name:'Paper', bg:'FFFFFF', title:'0F1E2B', text:'3A4D5E', accent:'1565A8'},
+    {id:'sunset', name:'Sunset', bg:'FFF1E6', title:'8A2E12', text:'4A3426', accent:'E4572E'},
+    {id:'night', name:'Night', bg:'15181D', title:'F2B134', text:'E4E4E4', accent:'F2B134'}
+  ];
+  let theme = THEMES[0];
+  let image = null; // {mime, data, url}
+  let deck = {
+    title: 'LCL hay FCL cho hàng may mặc?',
+    subtitle: 'Cách chọn hình thức vận chuyển đường biển phù hợp',
+    slides: [
+      {title:'LCL và FCL là gì?', bullets:['LCL: hàng lẻ, ghép chung container với chủ hàng khác','FCL: thuê nguyên container cho riêng lô hàng','Mỗi cách có chi phí và thời gian khác nhau'], notes:'Giới thiệu hai hình thức cơ bản trước khi so sánh.'},
+      {title:'Khi nào nên đi LCL', bullets:['Lô hàng nhỏ, ít khối','Không quá gấp về thời gian','Muốn tránh trả tiền cho chỗ trống'], notes:'LCL phù hợp với lô nhỏ và lịch linh hoạt.'},
+      {title:'Khi nào nên đi FCL', bullets:['Khối lượng gần nửa container trở lên','Hàng cần giao đúng hẹn','Hạn chế rủi ro va chạm khi ghép hàng'], notes:'FCL thường có lợi khi lô hàng đủ lớn.'},
+      {title:'Tóm tắt', bullets:['Xem số khối và lịch giao trước khi chọn','So sánh báo giá cả hai cách','Hỏi đơn vị logistics để được tư vấn'], notes:'Chốt lại ba điều cần nhớ.'}
+    ]
+  };
+
+  const setLang = l => {
+    root.dataset.l = l; root.lang = l;
+    $('b-vi').setAttribute('aria-pressed', l === 'vi');
+    $('b-en').setAttribute('aria-pressed', l === 'en');
+    $('topic').placeholder = T('Ví dụ: Giới thiệu dịch vụ logistics cho ngành may mặc, 3 lợi ích chính và quy trình làm việc…', 'E.g. Introduce logistics services for the garment industry: 3 key benefits and the workflow…');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'vi');
+  $('b-vi').addEventListener('click', () => setLang('vi'));
+  $('b-en').addEventListener('click', () => setLang('en'));
+
+  $('themes').innerHTML = THEMES.map(t => `<button type="button" class="th" data-id="${t.id}" aria-label="${t.name}" aria-pressed="${t.id === theme.id}" style="background:#${t.bg};box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"><i style="background:#${t.title}"></i><u style="background:#${t.text}"></u></button>`).join('');
+  $('themes').addEventListener('click', e => {
+    const b = e.target.closest('.th'); if (!b) return;
+    readEdits();
+    theme = THEMES.find(t => t.id === b.dataset.id);
+    document.querySelectorAll('.th').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+
+  $('n').addEventListener('input', () => { $('nv').textContent = $('n').value; });
+
+  function render() {
+    const t = theme, hasImg = !!image;
+    const cover = `<div class="sl cover${hasImg ? '' : ' noimg'}" style="background:#${t.bg};color:#${t.text}">
+      <span class="bar" style="background:#${t.accent}"></span>
+      <h3 contenteditable="true" data-k="title" style="color:#${t.title}">${esc(deck.title)}</h3>
+      <p contenteditable="true" data-k="subtitle">${esc(deck.subtitle || '')}</p>
+      ${hasImg ? `<img src="${image.url}" alt="">` : ''}</div>`;
+    const rest = deck.slides.map((s, i) => `<div class="sl" data-i="${i}" style="background:#${t.bg};color:#${t.text}">
+      <span class="bar" style="background:#${t.accent}"></span>
+      <h3 contenteditable="true" style="color:#${t.title}">${esc(s.title)}</h3>
+      <ul>${s.bullets.map(b => `<li contenteditable="true">${esc(b)}</li>`).join('')}</ul>
+      <span class="no">${i + 2}</span></div>`).join('');
+    $('slides').innerHTML = cover + rest;
+  }
+
+  function readEdits() {
+    const c = document.querySelector('.sl.cover');
+    if (c) { deck.title = c.querySelector('h3').innerText.trim(); deck.subtitle = c.querySelector('p').innerText.trim(); }
+    document.querySelectorAll('.sl[data-i]').forEach(el => {
+      const s = deck.slides[+el.dataset.i]; if (!s) return;
+      s.title = el.querySelector('h3').innerText.trim();
+      s.bullets = [...el.querySelectorAll('li')].map(li => li.innerText.trim()).filter(Boolean);
+    });
+  }
+
+  async function loadImage(file) {
+    if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) { msg(T('Chỉ nhận ảnh JPG, PNG hoặc WEBP.', 'Only JPG, PNG or WEBP images.'), true); return; }
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const url = cv.toDataURL('image/jpeg', 0.82);
+    image = {mime: 'image/jpeg', data: url.split(',')[1], url, w: cv.width, h: cv.height};
+    $('thumb').src = url; $('thumb').hidden = false; $('rm').hidden = false;
+    $('imgname').textContent = file.name;
+    readEdits(); render();
+  }
+  $('img').addEventListener('change', e => loadImage(e.target.files[0]));
+  const drop = $('drop');
+  drop.addEventListener('dragover', e => { e.preventDefault(); });
+  drop.addEventListener('drop', e => { e.preventDefault(); loadImage(e.dataTransfer.files[0]); });
+  $('rm').addEventListener('click', e => {
+    e.preventDefault(); image = null; $('img').value = '';
+    $('thumb').hidden = true; $('rm').hidden = true;
+    $('imgname').innerHTML = '<span class="vi">Chọn hoặc kéo ảnh vào đây: sơ đồ, bảng số liệu, ảnh chụp tài liệu…</span><span class="en">Choose or drop an image: a chart, a table, a photo of notes…</span>';
+    readEdits(); render();
+  });
+
+  const msg = (text, err) => { $('msg').textContent = text; $('msg').className = 'msg' + (err ? ' err' : ''); };
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const topic = $('topic').value.trim();
+    if (!topic && !image) { msg(T('Hãy nhập chủ đề hoặc chọn một ảnh.', 'Enter a topic or choose an image.'), true); return; }
+    $('go').disabled = true;
+    msg(T('AI đang viết slide, thường mất 10–30 giây…', 'AI is writing your slides, usually 10–30 seconds…'));
+    try {
+      const r = await fetch('/api/generate', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({topic, lang: $('lang').value, slides: +$('n').value, image: image ? {mime: image.mime, data: image.data} : null})
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.deck) {
+        const m = {
+          busy: T('Công cụ đang quá tải hoặc hết lượt miễn phí hôm nay. Hãy thử lại sau ít phút.', 'The tool is busy or out of free uses for today. Try again in a few minutes.'),
+          no_key: T('Công cụ chưa được cài đặt xong (thiếu khóa API).', 'The tool is not set up yet (missing API key).'),
+          image: T('Ảnh không hợp lệ hoặc quá lớn.', 'The image is invalid or too large.')
+        }[d.error] || T('Không tạo được slide lúc này. Hãy thử lại.', "Couldn't make slides right now. Please try again.");
+        msg(m, true); return;
+      }
+      deck = d.deck;
+      $('samp').hidden = true;
+      render();
+      msg(T('Xong! Bạn có thể sửa chữ trên slide rồi bấm Tải file .pptx.', 'Done! Edit the text if you like, then download the .pptx.'));
+      if (innerWidth < 860) $('slides').scrollIntoView({behavior: 'smooth'});
+    } catch (err) {
+      msg(T('Lỗi kết nối. Kiểm tra mạng rồi thử lại.', 'Connection error. Check your network and try again.'), true);
+    } finally {
+      $('go').disabled = false;
+    }
+  });
+
+  $('dl').addEventListener('click', async () => {
+    if (typeof PptxGenJS === 'undefined') { msg(T('Thư viện tạo PowerPoint chưa tải xong, thử lại sau vài giây.', 'The PowerPoint library is still loading, try again shortly.'), true); return; }
+    readEdits();
+    const t = theme, F = 'Arial';
+    const p = new PptxGenJS(); p.layout = 'LAYOUT_WIDE'; p.title = deck.title;
+    const c = p.addSlide(); c.background = {color: t.bg};
+    const tw = image ? 7.4 : 11.6;
+    c.addShape(p.ShapeType.rect, {x: 0.8, y: 2.0, w: 1.2, h: 0.12, fill: {color: t.accent}, line: {color: t.accent}});
+    c.addText(deck.title, {x: 0.8, y: 2.25, w: tw, h: 2.0, fontFace: F, fontSize: 40, bold: true, color: t.title, valign: 'top', fit: 'shrink'});
+    if (deck.subtitle) c.addText(deck.subtitle, {x: 0.8, y: 4.4, w: tw, h: 1.0, fontFace: F, fontSize: 20, color: t.text, valign: 'top'});
+    if (image) c.addImage({data: image.url, x: 8.7, y: 0.9, w: 3.9, h: 5.7, sizing: {type: 'cover', w: 3.9, h: 5.7}});
+    deck.slides.forEach((s, i) => {
+      const sl = p.addSlide(); sl.background = {color: t.bg};
+      sl.addShape(p.ShapeType.rect, {x: 0.8, y: 0.7, w: 1.0, h: 0.1, fill: {color: t.accent}, line: {color: t.accent}});
+      sl.addText(s.title, {x: 0.8, y: 0.9, w: 11.7, h: 1.2, fontFace: F, fontSize: 32, bold: true, color: t.title, valign: 'top', fit: 'shrink'});
+      sl.addText(s.bullets.map(b => ({text: b, options: {bullet: {indent: 22}, paraSpaceAfter: 10}})), {x: 0.8, y: 2.25, w: 11.7, h: 4.4, fontFace: F, fontSize: 22, color: t.text, valign: 'top', fit: 'shrink'});
+      sl.addText(String(i + 2), {x: 12.0, y: 6.85, w: 0.8, h: 0.4, fontFace: F, fontSize: 12, color: t.text, align: 'right'});
+      if (s.notes) sl.addNotes(s.notes);
+    });
+    const name = (deck.title || 'slides').replace(/[\\/:*?"<>|]+/g, '').slice(0, 60).trim() || 'slides';
+    await p.writeFile({fileName: name + '.pptx'});
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
